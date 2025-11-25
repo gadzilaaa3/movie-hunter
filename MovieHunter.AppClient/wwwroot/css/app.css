@@ -1,0 +1,6 @@
+﻿html {
+    overflow: hidden;
+}
+.blurry-dialog {
+    background-filter: blur(10px);
+}

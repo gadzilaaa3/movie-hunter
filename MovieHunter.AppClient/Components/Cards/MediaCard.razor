@@ -1,0 +1,30 @@
+﻿<MudCard Elevation="0">
+    <MudCardMedia Class="width: 350px;" Image=@Media.Poster.Url Height="550" />
+    <MudCardContent>
+        <MudText Typo="Typo.h5">@Media.Title</MudText>
+        @if(Media.AdditionalTitle is not null)
+        {
+            <MudText Typo="Typo.subtitle1">@Media.AdditionalTitle</MudText>
+        }
+        <MudStack Class="my-2" Row=true Wrap="Wrap.Wrap" Spacing="1">
+            @foreach(var category in Media.Categories)
+            {
+                <MudPaper Class="pa-2">@category.Title</MudPaper>
+            }
+        </MudStack>
+        <MudStack Class="my-2" Row=true Wrap="Wrap.Wrap" Spacing="1">
+            <MudPaper Class="pa-2">@Media.Rating.Primary</MudPaper>
+            <MudPaper Class="pa-2">@Media.Rating.Imdb</MudPaper>
+            <MudPaper Class="pa-2">@Media.Rating.RateCount</MudPaper>
+        </MudStack>
+    </MudCardContent>
+    <MudCardActions>
+        <MudButton Href="@Media.MediaLink"
+            Variant="Variant.Text" Color="Color.Primary">Перейти</MudButton>
+    </MudCardActions>
+</MudCard>
+
+@code {
+    [Parameter]
+    public Media Media { get; set; }
+}

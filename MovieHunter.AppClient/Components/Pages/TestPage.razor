@@ -1,0 +1,18 @@
+﻿@page "/test"
+
+@inject IMediaContext Context
+
+<h3>@_randomTitle</h3>
+
+@code {
+    private string _randomTitle = "Loading...";
+
+    protected override Task OnInitializedAsync()
+    {
+        var media = Context.MovieParser.GetRandomMedia();
+
+        _randomTitle = media.Title;
+
+        return base.OnInitializedAsync();
+    }
+}

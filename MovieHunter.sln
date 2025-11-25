@@ -3,7 +3,15 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.9.34616.47
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MovieHunter.Infrastructure", "MovieHunter.Infrastructure\MovieHunter.Infrastructure.csproj", "{39B12575-6838-475B-BA6F-3547B71034DB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MovieHunter.Infrastructure", "MovieHunter.Infrastructure\MovieHunter.Infrastructure.csproj", "{39B12575-6838-475B-BA6F-3547B71034DB}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MovieHunter.Domain", "MovieHunter.Domain\MovieHunter.Domain.csproj", "{AF893E46-BC8F-4D3F-A5F3-E03E6DD05C0C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MovieHunter.Application", "MovieHunter.Application\MovieHunter.Application.csproj", "{E52FBB80-CEAD-46F0-B318-CC98BA999CA4}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MovieHunter.Tests", "MovieHunter.Tests\MovieHunter.Tests.csproj", "{324D8B3F-E95A-4B88-BB59-C08E3445B472}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MovieHunter.AppClient", "MovieHunter.AppClient\MovieHunter.AppClient.csproj", "{B43B6480-7AAD-4414-91BC-E5D0C47627FE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +23,24 @@ Global
 		{39B12575-6838-475B-BA6F-3547B71034DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{39B12575-6838-475B-BA6F-3547B71034DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{39B12575-6838-475B-BA6F-3547B71034DB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF893E46-BC8F-4D3F-A5F3-E03E6DD05C0C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF893E46-BC8F-4D3F-A5F3-E03E6DD05C0C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF893E46-BC8F-4D3F-A5F3-E03E6DD05C0C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF893E46-BC8F-4D3F-A5F3-E03E6DD05C0C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E52FBB80-CEAD-46F0-B318-CC98BA999CA4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E52FBB80-CEAD-46F0-B318-CC98BA999CA4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E52FBB80-CEAD-46F0-B318-CC98BA999CA4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E52FBB80-CEAD-46F0-B318-CC98BA999CA4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{324D8B3F-E95A-4B88-BB59-C08E3445B472}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{324D8B3F-E95A-4B88-BB59-C08E3445B472}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{324D8B3F-E95A-4B88-BB59-C08E3445B472}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{324D8B3F-E95A-4B88-BB59-C08E3445B472}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B43B6480-7AAD-4414-91BC-E5D0C47627FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B43B6480-7AAD-4414-91BC-E5D0C47627FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B43B6480-7AAD-4414-91BC-E5D0C47627FE}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{B43B6480-7AAD-4414-91BC-E5D0C47627FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B43B6480-7AAD-4414-91BC-E5D0C47627FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B43B6480-7AAD-4414-91BC-E5D0C47627FE}.Release|Any CPU.Deploy.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

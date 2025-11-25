@@ -1,0 +1,96 @@
+﻿@using MovieHunter.AppClient.Components.Dialogs
+
+@inject IDialogService DialogService
+@inject IMediaContext MediaContext
+
+<MudCarousel Class="mud-width-full" 
+    ShowArrows=true ShowBullets=false 
+    EnableSwipeGesture=true
+    AutoCycleTime="TimeSpan.FromSeconds(10)"
+    AutoCycle=true TData="object">
+    
+    <MudCarouselItem Transition="transition" Color="@Color.Primary">
+        <div class="d-flex align-center" style="height:100%; overflow: hidden">
+            <MudImage ObjectFit="ObjectFit.Cover"
+                      ObjectPosition="ObjectPosition.Center"
+                      Fluid=true
+                      Style="min-height: 100%"
+                      Src="https://avatars.mds.yandex.net/i?id=ca28389756babacf3e313422866ccd51_l-5163701-images-thumbs&n=13" />
+
+            <div class="d-flex align-center justify-center"
+                 style="position: absolute; bottom: 0; width: 100%">
+                <MudPaper Class="mud-theme-dark ma-4" Elevation="3" 
+                    Style="width: 100%; max-width: 400px">
+                    <MudButton
+                        @onclick="OpenMovieDialogAsync"
+                        Variant="Variant.Filled"
+                        FullWidth=true
+                        Color="Color.Primary">
+                        Случайный фильм
+                    </MudButton>
+                </MudPaper>
+            </div>
+        </div>
+    </MudCarouselItem>
+    
+    <MudCarouselItem Transition="transition" Color="@Color.Primary">
+        <div class="d-flex align-center" style="height:100%; overflow: hidden">
+            <MudImage 
+                ObjectFit="ObjectFit.Cover" 
+                ObjectPosition="ObjectPosition.Center"
+                Fluid=true
+                Style="min-height: 100%"
+                Src="https://avatars.mds.yandex.net/i?id=b87902e197a0ca43f4c557b243712b8d_l-10157887-images-thumbs&n=13" />
+            <div class="d-flex align-center justify-center"
+                 style="position: absolute; bottom: 0; width: 100%">
+                <MudPaper Class="mud-theme-dark ma-4" Elevation="3"
+                          Style="width: 100%; max-width: 400px">
+                    <MudButton Variant="Variant.Filled"
+                               FullWidth=true
+                               Color="Color.Primary">
+                        Случайный сериал
+                    </MudButton>
+                </MudPaper>
+            </div>
+        </div>
+    </MudCarouselItem>
+    
+    <MudCarouselItem Transition="transition" Color="@Color.Primary">
+        <div class="d-flex align-center" style="height:100%; overflow: hidden">
+            <MudImage ObjectFit="ObjectFit.Cover"
+                      ObjectPosition="ObjectPosition.Center"
+                      Fluid=true
+                      Style="min-height: 100%"
+                      Src="https://avatars.mds.yandex.net/i?id=b7abe0b3b2e2e11ba310faa41b5953ba_l-5698158-images-thumbs&n=13" />
+            <div class="d-flex align-center justify-center"
+                 style="position: absolute; bottom: 0; width: 100%">
+                <MudPaper Class="mud-theme-dark ma-4" Elevation="3"
+                          Style="width: 100%; max-width: 400px">
+                    <MudButton Variant="Variant.Filled"
+                               FullWidth=true
+                               Color="Color.Primary">
+                        Случайное шоу
+                    </MudButton>
+                </MudPaper>
+            </div>
+        </div>
+    </MudCarouselItem>
+</MudCarousel>
+
+@code {
+    private Transition transition = Transition.Slide;
+
+    private Task OpenMovieDialogAsync()
+    {
+        var media = MediaContext.MovieParser.GetRandomMedia();
+
+        var options = new DialogOptions { BackgroundClass = "blurry-dialog" };
+        var parameters = new DialogParameters<ShowMediaDialog>
+        {
+            { x => x.Media, media }
+        };
+
+        return DialogService.ShowAsync<ShowMediaDialog>("Случайный фильм", 
+            parameters, options);
+    }
+}
